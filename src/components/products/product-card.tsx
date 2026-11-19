@@ -17,14 +17,14 @@ export function ProductCard({ product }: ProductCardProps) {
       <Link
         to="/products/$productId"
         params={{ productId: product.id }}
-        className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-border-strong hover:shadow-soft"
+        className="flex h-full flex-col overflow-hidden rounded-b-xl border border-border bg-surface transition-all duration-300 hover:border-border-strong hover:shadow-xs"
         aria-label={`View ${product.name}`}
       >
         <div className="relative">
           <ProductImage
             src={product.images[0]?.url ?? ''}
             alt={product.images[0]?.alt ?? product.name}
-            className="aspect-[4/5] rounded-none"
+            className="aspect-4/5 rounded-none"
             imageClassName="transition-transform duration-500 group-hover:scale-[1.03]"
           />
           <div className="absolute left-3 top-3 flex flex-col gap-2">

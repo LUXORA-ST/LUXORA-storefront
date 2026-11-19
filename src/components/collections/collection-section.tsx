@@ -33,7 +33,7 @@ export function CollectionSection({ item }: CollectionSectionProps) {
         <CollectionHeading collection={item.collection} />
       </div>
 
-      <Container className="py-8 sm:py-10">
+      <Container className="py-8 sm:py-1">
         {products.length === 0 ? (
           <EmptyState
             icon={PackageOpen}
