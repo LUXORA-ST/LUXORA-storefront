@@ -21,7 +21,7 @@ export function QuantityStepper({
   className,
 }: QuantityStepperProps) {
   return (
-    <div className={cn('flex flex-col gap-2', className)}>
+    <div className={cn('flex gap-2 items-center', className)}>
       <span className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-ink-muted">
         {label}
       </span>

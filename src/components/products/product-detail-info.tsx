@@ -27,9 +27,6 @@ export function ProductDetailInfo({ product }: ProductDetailInfoProps) {
         size="lg"
         className="mt-5"
       />
-      <p className="mt-6 max-w-xl text-sm leading-7 text-ink-muted sm:text-base">
-        {product.description}
-      </p>
       <div className="mt-8 border-t border-border pt-7">
         <AddToCartForm product={product} />
       </div>
