@@ -1,4 +1,4 @@
-import { ArrowRight, Sparkles } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { Link } from '@tanstack/react-router'
 import { Button } from '#/components/ui/button'
 import { Container } from '#/components/ui/container'
@@ -9,10 +9,6 @@ export function HomeHero() {
     <section className="overflow-hidden border-b border-border bg-background">
       <Container className="grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:py-20">
         <div className="max-w-2xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface px-4 py-2 text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-ink-muted">
-            <Sparkles aria-hidden="true" className="size-3.5 text-accent" />
-            Premium handbags, thoughtfully curated
-          </span>
           <h1 className="mt-6 font-display text-5xl leading-[0.95] tracking-tight text-ink sm:text-6xl lg:text-7xl">
             Elevate
             <span className="block italic text-primary">Your Style.</span>
