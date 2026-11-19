@@ -11,9 +11,9 @@ export const mockSettings: StoreSettings = {
   phone: env.store.phone,
   address: env.store.address,
   socials: {
-    instagram: env.store.socials.instagram,
-    facebook: env.store.socials.facebook,
-    tiktok: env.store.socials.tiktok,
+    instagram: env.store.socials.instagram ?? 'https://instagram.com',
+    facebook: env.store.socials.facebook ?? 'https://facebook.com',
+    tiktok: env.store.socials.tiktok ?? 'https://tiktok.com',
   },
   delivery: {
     heading: 'Delivery across Nigeria',
