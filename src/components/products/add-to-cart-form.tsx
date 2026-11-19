@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ShoppingBag } from 'lucide-react'
+import { ShoppingCart } from 'lucide-react'
 import { Button } from '#/components/ui/button'
 import { LiveStatus } from '#/components/ui/live-status'
 import { QuantityStepper } from '#/components/ui/quantity-stepper'
@@ -40,7 +40,7 @@ export function AddToCartForm({ product }: AddToCartFormProps) {
           setQuantity(1)
         }}
       >
-        <ShoppingBag aria-hidden="true" className="size-4" />
+        <ShoppingCart aria-hidden="true" className="size-4" />
         {product.isAvailable ? 'Add to Cart' : 'Sold out'}
       </Button>
       <LiveStatus message={message} />

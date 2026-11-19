@@ -21,7 +21,7 @@ export function ProductLightbox({
       onOpenChange={onOpenChange}
       title={`${productName} image`}
       hideTitle
-      className="max-w-3xl bg-background"
+      className="max-w-3xl bg-background scrollbar-none"
     >
       <ProductImage
         src={image.url}

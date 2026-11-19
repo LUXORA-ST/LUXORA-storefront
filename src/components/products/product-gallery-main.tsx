@@ -23,7 +23,7 @@ export function ProductGalleryMain({
       <ProductImage
         src={image.url}
         alt={image.alt}
-        className="aspect-square rounded-2xl sm:aspect-[4/5] lg:aspect-square"
+        className="aspect-square rounded-2xl sm:aspect-4/5 lg:aspect-square"
         imageClassName="p-8 sm:p-14"
         priority
         sizes="(max-width: 1024px) 100vw, 50vw"
