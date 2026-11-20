@@ -2,7 +2,6 @@ import { ProductGrid } from '#/components/products/product-grid'
 import { ProductGridSkeleton } from '#/components/products/product-grid-skeleton'
 import { SearchEmptyState } from '#/components/search/search-empty-state'
 import { SearchResultsSkeleton } from '#/components/search/search-results-skeleton'
-import { Button } from '#/components/ui/button'
 import { ErrorState } from '#/components/ui/error-state'
 import { LoadMoreSentinel } from '#/components/ui/load-more-sentinel'
 import { useProductSearchQuery } from '#/hooks/use-product-search-query'
@@ -56,22 +55,10 @@ export function SearchResults({ query }: SearchResultsProps) {
       ) : null}
 
       {resultsQuery.hasNextPage ? (
-        <div className="flex flex-col items-center gap-4 pt-2">
-          <LoadMoreSentinel
-            enabled={
-              !resultsQuery.isFetchingNextPage
-            }
-            onVisible={() => void resultsQuery.fetchNextPage()}
-          />
-          <Button
-            size="sm"
-            variant="outline"
-            disabled={resultsQuery.isFetchingNextPage}
-            onClick={() => void resultsQuery.fetchNextPage()}
-          >
-            Load more results
-          </Button>
-        </div>
+        <LoadMoreSentinel
+          enabled={!resultsQuery.isFetchingNextPage}
+          onVisible={() => void resultsQuery.fetchNextPage()}
+        />
       ) : null}
     </div>
   )

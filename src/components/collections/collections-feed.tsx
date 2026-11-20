@@ -1,7 +1,6 @@
 import { PackageOpen } from 'lucide-react'
 import { CollectionSection } from '#/components/collections/collection-section'
 import { CollectionSectionSkeleton } from '#/components/collections/collection-section-skeleton'
-import { Button } from '#/components/ui/button'
 import { Container } from '#/components/ui/container'
 import { EmptyState } from '#/components/ui/empty-state'
 import { ErrorState } from '#/components/ui/error-state'
@@ -57,19 +56,11 @@ export function CollectionsFeed() {
           ) : null}
 
           {hasNextPage ? (
-            <Container className="flex flex-col items-center gap-4">
+            <Container>
               <LoadMoreSentinel
                 enabled={!feedQuery.isFetchingNextPage}
                 onVisible={() => void feedQuery.fetchNextPage()}
               />
-              <Button
-                size="sm"
-                variant="outline"
-                disabled={feedQuery.isFetchingNextPage}
-                onClick={() => void feedQuery.fetchNextPage()}
-              >
-                Load more collections
-              </Button>
             </Container>
           ) : null}
         </div>

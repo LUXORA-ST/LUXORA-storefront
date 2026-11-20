@@ -2,7 +2,6 @@ import { PackageOpen } from 'lucide-react'
 import { CollectionHeading } from '#/components/collections/collection-heading'
 import { ProductGrid } from '#/components/products/product-grid'
 import { ProductGridSkeleton } from '#/components/products/product-grid-skeleton'
-import { Button } from '#/components/ui/button'
 import { Container } from '#/components/ui/container'
 import { EmptyState } from '#/components/ui/empty-state'
 import { ErrorState } from '#/components/ui/error-state'
@@ -61,20 +60,10 @@ export function CollectionSection({ item }: CollectionSectionProps) {
             ) : null}
 
             {hasNextPage ? (
-              <div className="flex flex-col items-center gap-4 pt-2">
-                <LoadMoreSentinel
-                  enabled={!productsQuery.isFetchingNextPage}
-                  onVisible={() => void productsQuery.fetchNextPage()}
-                />
-                <Button
-                  size="sm"
-                  variant="outline"
-                  disabled={productsQuery.isFetchingNextPage}
-                  onClick={() => void productsQuery.fetchNextPage()}
-                >
-                  Load more pieces
-                </Button>
-              </div>
+              <LoadMoreSentinel
+                enabled={!productsQuery.isFetchingNextPage}
+                onVisible={() => void productsQuery.fetchNextPage()}
+              />
             ) : null}
           </div>
         )}
