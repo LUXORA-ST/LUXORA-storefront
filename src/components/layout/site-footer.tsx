@@ -36,7 +36,10 @@ export function SiteFooter() {
             <h2 className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-accent">
               Explore
             </h2>
-            <nav aria-label="Footer navigation" className="mt-5 flex flex-col gap-3">
+            <nav
+              aria-label="Footer navigation"
+              className="mt-5 flex flex-col gap-3"
+            >
               <Link
                 to="/"
                 className="text-sm text-white/75 transition-colors hover:text-white"
@@ -48,6 +51,12 @@ export function SiteFooter() {
                 className="text-sm text-white/75 transition-colors hover:text-white"
               >
                 About LUXORA
+              </Link>
+              <Link
+                to="/contact"
+                className="text-sm text-white/75 transition-colors hover:text-white"
+              >
+                Contact
               </Link>
               <Link
                 to="/cart"
@@ -77,13 +86,19 @@ export function SiteFooter() {
                   href={`tel:${settings.phone}`}
                   className="flex items-start gap-2 transition-colors hover:text-white"
                 >
-                  <Phone aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+                  <Phone
+                    aria-hidden="true"
+                    className="mt-0.5 size-4 shrink-0"
+                  />
                   <span>{settings.phone}</span>
                 </a>
               ) : null}
               {settings?.address ? (
                 <p className="flex items-start gap-2">
-                  <MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+                  <MapPin
+                    aria-hidden="true"
+                    className="mt-0.5 size-4 shrink-0"
+                  />
                   <span>{settings.address}</span>
                 </p>
               ) : null}

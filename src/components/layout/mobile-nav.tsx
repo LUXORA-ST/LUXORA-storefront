@@ -11,6 +11,7 @@ interface MobileNavProps {
 const navLinks = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About LUXORA' },
+  { to: '/contact', label: 'Contact LUXORA' },
   { to: '/cart', label: 'Shopping cart' },
 ] as const
 
