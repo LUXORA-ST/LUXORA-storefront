@@ -25,11 +25,7 @@ export function SiteHeader() {
           </IconButton>
         </div>
 
-        <Link
-          to="/"
-          aria-label="LUXORA home"
-          className="shrink-0 rounded-sm"
-        >
+        <Link to="/" aria-label="LUXORA home" className="shrink-0 rounded-sm">
           <Logo showTagline />
         </Link>
 
@@ -46,6 +42,12 @@ export function SiteHeader() {
             className="hidden rounded-full px-4 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-ink-muted transition-colors hover:text-primary md:inline-flex"
           >
             About
+          </Link>
+          <Link
+            to="/contact"
+            className="hidden rounded-full px-4 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-ink-muted transition-colors hover:text-primary md:inline-flex"
+          >
+            Contact
           </Link>
           <div className="hidden sm:block">
             <PwaInstallButton />

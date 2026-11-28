@@ -1,4 +1,3 @@
-import { AboutContact } from '#/components/about/about-contact'
 import { AboutHero } from '#/components/about/about-hero'
 import { AboutOfferings } from '#/components/about/about-offerings'
 import { AboutPhilosophy } from '#/components/about/about-philosophy'
@@ -11,7 +10,6 @@ export function AboutPage() {
       <AboutStory />
       <AboutOfferings />
       <AboutPhilosophy />
-      <AboutContact />
     </>
   )
 }
