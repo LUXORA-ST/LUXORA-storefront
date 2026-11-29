@@ -20,7 +20,7 @@ const config = defineConfig({
       outDir: '.output/public',
       includeAssets: ['favicon.svg', 'offline.html', 'brand/*.png'],
       manifest: {
-        name: 'LUXORA — Premium Handbags',
+        name: 'LUXORA',
         short_name: 'LUXORA',
         description:
           'Premium handbags for the modern Nigerian woman. Elevate your style with the LUXORA edit.',
