@@ -45,12 +45,8 @@ export async function handleMockRequest<T>(
   }
 
   if (url.pathname === '/collections/feed') {
-    const feedLimit = parsePositiveInteger(
-      url.searchParams.get('limit'),
-      3,
-      10,
-    )
-    return schema.parse(getCollectionsFeed(cursor, feedLimit, 6))
+    const feedLimit = parsePositiveInteger(url.searchParams.get('limit'), 3, 10)
+    return schema.parse(getCollectionsFeed(cursor, feedLimit, 8))
   }
 
   if (url.pathname === '/products/batch') {
@@ -66,7 +62,9 @@ export async function handleMockRequest<T>(
     const collectionId = url.searchParams.get('collectionId')?.trim() ?? ''
 
     if (query) {
-      return schema.parse(searchProducts(query, cursor, limit))
+      return schema.parse(
+        searchProducts(query, cursor, limit, collectionId || undefined),
+      )
     }
 
     if (collectionId) {
@@ -77,7 +75,9 @@ export async function handleMockRequest<T>(
   }
 
   if (url.pathname.startsWith('/products/')) {
-    const productId = decodeURIComponent(url.pathname.slice('/products/'.length))
+    const productId = decodeURIComponent(
+      url.pathname.slice('/products/'.length),
+    )
     const product = getProductById(productId)
     if (!product) {
       throw new ApiError('Product not found', 404, 'product_not_found')

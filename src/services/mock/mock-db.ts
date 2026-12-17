@@ -41,14 +41,22 @@ export function searchProducts(
   query: string,
   cursor: string | null,
   limit: number,
+  collectionId?: string,
 ): Page<Product> {
   const normalized = query.trim().toLowerCase()
+  const collectionsById = new Map(
+    mockCollections.map((collection) => [collection.id, collection]),
+  )
   const results = normalized
-    ? mockProducts.filter(
-        (product) =>
+    ? mockProducts.filter((product) => {
+        if (collectionId && product.collectionId !== collectionId) return false
+        const collectionTitle =
+          collectionsById.get(product.collectionId)?.title.toLowerCase() ?? ''
+        return (
           product.name.toLowerCase().includes(normalized) ||
-          product.description.toLowerCase().includes(normalized),
-      )
+          collectionTitle.includes(normalized)
+        )
+      })
     : mockProducts
 
   return paginate(results, cursor, limit)

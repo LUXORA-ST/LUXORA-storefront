@@ -36,14 +36,16 @@ export function Price({
       >
         {formatNaira(salePrice)}
       </span>
-      <span
-        className={cn(
-          'text-ink-faint line-through',
-          originalSizeClasses[size],
-        )}
-      >
-        {formatNaira(originalPrice)}
-      </span>
+      {originalPrice > salePrice ? (
+        <span
+          className={cn(
+            'text-ink-faint line-through',
+            originalSizeClasses[size],
+          )}
+        >
+          {formatNaira(originalPrice)}
+        </span>
+      ) : null}
     </span>
   )
 }
