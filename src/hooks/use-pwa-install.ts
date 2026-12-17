@@ -1,6 +1,11 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { BeforeInstallPromptEvent } from '#/types/pwa'
 
+const PROMPT_AVAILABLE_EVENT = 'luxora:pwa-prompt-available'
+const INSTALLED_EVENT = 'luxora:pwa-installed'
+
+let deferredPromptEvent: BeforeInstallPromptEvent | null = null
+
 function getIsStandalone(): boolean {
   if (typeof window === 'undefined') return false
   const navigatorWithStandalone = window.navigator as Navigator & {
@@ -12,47 +17,58 @@ function getIsStandalone(): boolean {
   )
 }
 
+if (typeof window !== 'undefined') {
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault()
+    deferredPromptEvent = event as BeforeInstallPromptEvent
+    window.dispatchEvent(new Event(PROMPT_AVAILABLE_EVENT))
+  })
+  window.addEventListener('appinstalled', () => {
+    deferredPromptEvent = null
+    window.dispatchEvent(new Event(INSTALLED_EVENT))
+  })
+}
+
 export function usePwaInstall() {
   const [promptEvent, setPromptEvent] =
-    useState<BeforeInstallPromptEvent | null>(null)
-  const [isInstalled, setIsInstalled] = useState(getIsStandalone)
+    useState<BeforeInstallPromptEvent | null>(() => deferredPromptEvent)
+  const [isStandalone, setIsStandalone] = useState(getIsStandalone)
 
   useEffect(() => {
-    function handleBeforeInstallPrompt(event: Event) {
-      event.preventDefault()
-      setPromptEvent(event as BeforeInstallPromptEvent)
+    function syncPrompt() {
+      setPromptEvent(deferredPromptEvent)
     }
 
-    function handleInstalled() {
-      setPromptEvent(null)
-      setIsInstalled(true)
+    window.addEventListener(PROMPT_AVAILABLE_EVENT, syncPrompt)
+    window.addEventListener(INSTALLED_EVENT, syncPrompt)
+
+    const mediaQuery = window.matchMedia('(display-mode: standalone)')
+    function handleDisplayModeChange() {
+      setIsStandalone(getIsStandalone())
     }
 
-    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
-    window.addEventListener('appinstalled', handleInstalled)
+    mediaQuery.addEventListener('change', handleDisplayModeChange)
 
     return () => {
-      window.removeEventListener(
-        'beforeinstallprompt',
-        handleBeforeInstallPrompt,
-      )
-      window.removeEventListener('appinstalled', handleInstalled)
+      window.removeEventListener(PROMPT_AVAILABLE_EVENT, syncPrompt)
+      window.removeEventListener(INSTALLED_EVENT, syncPrompt)
+      mediaQuery.removeEventListener('change', handleDisplayModeChange)
     }
   }, [])
 
   const promptInstall = useCallback(async () => {
-    if (!promptEvent) return
+    if (!promptEvent) return false
+
     await promptEvent.prompt()
     const choice = await promptEvent.userChoice
-    if (choice.outcome === 'accepted') {
-      setIsInstalled(true)
-    }
+    deferredPromptEvent = null
     setPromptEvent(null)
+    return choice.outcome === 'accepted'
   }, [promptEvent])
 
   return {
-    canInstall: Boolean(promptEvent) && !isInstalled,
-    isInstalled,
+    canPrompt: Boolean(promptEvent),
+    isStandalone,
     promptInstall,
   }
 }

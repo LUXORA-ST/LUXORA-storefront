@@ -37,7 +37,7 @@ export function SiteHeader() {
           aria-label="Main navigation"
           className="ml-auto flex items-center gap-1 sm:gap-2"
         >
-          <div className="hidden sm:block">
+          <div className="hidden lg:block">
             <PwaInstallButton />
           </div>
           <Link
