@@ -11,7 +11,7 @@ export function PwaInstallButton() {
     <Button
       size="sm"
       variant="outline"
-      className="gap-2"
+      className="gap-2 bg-primary! text-white hover:text-accent-soft!"
       onClick={() => void promptInstall()}
     >
       <Download aria-hidden="true" className="size-4" />
