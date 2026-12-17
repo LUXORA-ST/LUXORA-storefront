@@ -45,7 +45,7 @@ export function CartPage() {
           <CartEmptyState />
         </div>
       ) : (
-        <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1fr_360px] lg:gap-10">
+        <div className="mt-5 grid items-start gap-8 lg:grid-cols-[1fr_360px] lg:gap-10">
           <div className="space-y-5">
             <CartUnavailableNotice count={summary.unavailableCount} />
 

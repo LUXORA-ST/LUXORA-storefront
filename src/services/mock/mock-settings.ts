@@ -6,14 +6,14 @@ export const mockSettings: StoreSettings = {
   tagline: 'Elevate Your Style.',
   description:
     'Premium handbags for the modern Nigerian woman, curated with an eye for quiet luxury and everyday elegance.',
-  whatsappNumber: env.store.whatsappNumber,
-  email: env.store.email,
-  phone: env.store.phone,
-  address: env.store.address,
+  whatsappNumber: env.store.whatsappNumber ?? '+234 801 234 5678',
+  email: env.store.email ?? 'hello@luxora.ng',
+  phone: env.store.phone ?? '+234 801 234 5678',
+  address: env.store.address ?? 'Lekki Phase 1, Lagos, Nigeria',
   socials: {
-    instagram: env.store.socials.instagram ?? 'https://instagram.com',
-    facebook: env.store.socials.facebook ?? 'https://facebook.com',
-    tiktok: env.store.socials.tiktok ?? 'https://tiktok.com',
+    instagram: env.store.socials.instagram ?? 'https://instagram.com/luxora',
+    facebook: env.store.socials.facebook ?? 'https://facebook.com/luxora',
+    tiktok: env.store.socials.tiktok ?? 'https://tiktok.com/@luxora',
   },
   delivery: {
     heading: 'Delivery across Nigeria',
