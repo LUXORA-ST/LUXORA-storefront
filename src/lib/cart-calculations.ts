@@ -28,5 +28,8 @@ export function getCartSummary(items: CartItem[]): CartSummary {
 }
 
 export function getCartItemCount(items: CartItem[]): number {
-  return items.reduce((count, item) => count + item.quantity, 0)
+  return items.reduce(
+    (count, item) => (item.isAvailable ? count + item.quantity : count),
+    0,
+  )
 }

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { ArrowRight, Search } from 'lucide-react'
 import { useNavigate } from '@tanstack/react-router'
 import { cn } from '#/lib/cn'
@@ -15,11 +15,13 @@ export function HeaderSearch({
   onSubmitted,
 }: HeaderSearchProps) {
   const navigate = useNavigate()
+  const searchId = useId()
   const [value, setValue] = useState('')
 
   return (
     <form
       role="search"
+      aria-label="Search products"
       className={cn('w-full', className)}
       onSubmit={(event) => {
         event.preventDefault()
@@ -34,11 +36,11 @@ export function HeaderSearch({
           aria-hidden="true"
           className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-ink-faint"
         />
-        <label htmlFor="luxora-search" className="sr-only">
+        <label htmlFor={searchId} className="sr-only">
           Search products
         </label>
         <input
-          id="luxora-search"
+          id={searchId}
           type="search"
           value={value}
           maxLength={80}

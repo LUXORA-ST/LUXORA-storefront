@@ -1,13 +1,17 @@
 import { infiniteQueryOptions, queryOptions } from '@tanstack/react-query'
 import { queryKeys } from '#/hooks/queries/query-keys'
-import { fetchProduct, fetchProducts, fetchProductsByIds } from '#/services/products-service'
+import {
+  fetchProduct,
+  fetchProducts,
+  fetchProductsByIds,
+} from '#/services/products-service'
 
 export function collectionProductsQueryOptions(
   collectionId: string,
-  limit = 6,
+  limit = 8,
 ) {
   return infiniteQueryOptions({
-    queryKey: queryKeys.products.collection(collectionId),
+    queryKey: queryKeys.products.collection(collectionId, limit),
     queryFn: ({ pageParam, signal }) =>
       fetchProducts({ collectionId, cursor: pageParam, limit }, signal),
     initialPageParam: null as string | null,
