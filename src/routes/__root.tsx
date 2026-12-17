@@ -18,7 +18,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       {
         name: 'description',
         content:
-          'LUXORA is a premium Nigerian handbag storefront for considered, elegant pieces. Elevate your style.',
+          'LUXORA is a premium African handbag storefront for considered, elegant pieces. Elevate your style.',
       },
       { name: 'theme-color', content: '#60394B' },
       { property: 'og:site_name', content: 'LUXORA' },
@@ -27,7 +27,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       {
         property: 'og:description',
         content:
-          'Premium handbags for the modern Nigerian woman. Discover considered shapes, refined finishes and everyday elegance.',
+          'Premium handbags for the modern African woman. Discover considered shapes, refined finishes and everyday elegance.',
       },
       { name: 'apple-mobile-web-app-capable', content: 'yes' },
       { name: 'apple-mobile-web-app-title', content: 'LUXORA' },

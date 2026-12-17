@@ -4,7 +4,7 @@ import { ContactPage } from '#/components/contact/contact-page'
 export const Route = createFileRoute('/contact')({
   head: () => ({
     meta: [
-      { title: 'Contact LUXORA | Premium Nigerian Handbags' },
+      { title: 'Contact LUXORA | Premium African Handbags' },
       {
         name: 'description',
         content:

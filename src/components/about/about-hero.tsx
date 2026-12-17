@@ -14,7 +14,7 @@ export function AboutHero() {
             <span className="block italic text-primary">made for you.</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-7 text-ink-muted sm:text-lg">
-            LUXORA is a Nigerian handbag house created for women who value
+            LUXORA is a handbag house created for women who value
             beautiful things without the noise. Every piece is chosen for its
             shape, texture and the ease with which it moves through your day.
           </p>

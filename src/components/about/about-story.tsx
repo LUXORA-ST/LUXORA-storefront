@@ -21,7 +21,7 @@ export function AboutStory() {
               balanced proportions and details that reward a closer look.
             </p>
             <p>
-              We curate each collection with the modern Nigerian woman in mind.
+              We curate each collection with the modern African woman in mind.
               Our pieces are selected to work across occasions, from busy
               weekdays and quiet weekends to celebrations that call for
               something special.

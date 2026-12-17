@@ -14,7 +14,7 @@ export function HomeHero() {
             <span className="block italic text-primary">Your Style.</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-7 text-ink-muted sm:text-lg">
-            Discover handbags chosen for the modern Nigerian woman: refined
+            Discover handbags chosen for the modern African woman: refined
             shapes, beautiful textures and quiet details that make every outfit
             feel considered.
           </p>
