@@ -5,7 +5,7 @@ export const mockSettings: StoreSettings = {
   storeName: 'LUXORA',
   tagline: 'Elevate Your Style.',
   description:
-    'Premium handbags for the modern Nigerian woman, curated with an eye for quiet luxury and everyday elegance.',
+    'Premium handbags for the modern African woman, curated with an eye for quiet luxury and everyday elegance.',
   whatsappNumber: env.store.whatsappNumber ?? '+234 801 234 5678',
   email: env.store.email ?? 'hello@luxora.ng',
   phone: env.store.phone ?? '+234 801 234 5678',

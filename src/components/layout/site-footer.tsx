@@ -21,7 +21,7 @@ export function SiteFooter() {
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-6 text-white/70">
               {settings?.description ??
-                'Premium handbags for the modern Nigerian woman, curated with an eye for quiet luxury and everyday elegance.'}
+                'Premium handbags for the modern African woman, curated with an eye for quiet luxury and everyday elegance.'}
             </p>
             <div className="mt-6">
               {settings ? (

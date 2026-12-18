@@ -37,6 +37,9 @@ export function SiteHeader() {
           aria-label="Main navigation"
           className="ml-auto flex items-center gap-1 sm:gap-2"
         >
+          <div className="hidden lg:block">
+            <PwaInstallButton />
+          </div>
           <Link
             to="/about"
             className="hidden rounded-full px-4 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-ink-muted transition-colors hover:text-primary md:inline-flex"
@@ -49,9 +52,6 @@ export function SiteHeader() {
           >
             Contact
           </Link>
-          <div className="hidden sm:block">
-            <PwaInstallButton />
-          </div>
           <HeaderCartLink />
         </nav>
       </Container>

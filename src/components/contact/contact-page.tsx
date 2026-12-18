@@ -96,18 +96,6 @@ export function ContactPage() {
               Questions about a piece, delivery or placing an order? Reach out
               and our team will be happy to help.
             </p>
-            {whatsappUrl ? (
-              <Button
-                asChild
-                size="lg"
-                className="mt-8 bg-whatsapp hover:bg-whatsapp-strong"
-              >
-                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-                  <WhatsAppIcon className="size-5" />
-                  Chat with {settings?.storeName ?? 'LUXORA'} on WhatsApp
-                </a>
-              </Button>
-            ) : null}
           </div>
         </Container>
       </section>

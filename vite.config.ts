@@ -23,7 +23,7 @@ const config = defineConfig({
         name: 'LUXORA',
         short_name: 'LUXORA',
         description:
-          'Premium handbags for the modern Nigerian woman. Elevate your style with the LUXORA edit.',
+          'Premium handbags for the modern African woman. Elevate your style with the LUXORA edit.',
         theme_color: '#60394B',
         background_color: '#FAF7F2',
         display: 'standalone',
@@ -92,7 +92,7 @@ const config = defineConfig({
         ],
       },
       devOptions: {
-        enabled: false,
+        enabled: true,
       },
     }),
   ],

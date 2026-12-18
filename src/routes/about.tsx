@@ -4,11 +4,11 @@ import { AboutPage } from '#/components/about/about-page'
 export const Route = createFileRoute('/about')({
   head: () => ({
     meta: [
-      { title: 'About LUXORA | Premium Nigerian Handbags' },
+      { title: 'About LUXORA | Premium African Handbags' },
       {
         name: 'description',
         content:
-          'Discover the LUXORA story: a Nigerian handbag house built around considered design, quiet luxury and pieces made for everyday elegance.',
+          'Discover the LUXORA story: an African handbag house built around considered design, quiet luxury and pieces made for everyday elegance.',
       },
       { property: 'og:title', content: 'About LUXORA' },
       {

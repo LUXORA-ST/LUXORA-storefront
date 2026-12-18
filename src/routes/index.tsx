@@ -16,7 +16,7 @@ export const Route = createFileRoute('/')({
       {
         property: 'og:description',
         content:
-          'Curated premium handbags for the modern Nigerian woman. Shop the LUXORA edit.',
+          'Curated premium handbags for the modern African woman. Shop the LUXORA edit.',
       },
     ],
   }),
